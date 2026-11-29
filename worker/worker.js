@@ -11,7 +11,7 @@
  * im Cloudflare-Cache. Lizenz: MIT. © Matthias Wagner (NEODYM), https://neodymconsulting.com
  */
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const SERVER_NAME = "neodym-public-affairs";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const UA = `neodym-public-affairs/${VERSION} (+https://neodymconsulting.com)`;
@@ -608,7 +608,7 @@ function briefing(topic, items, people, errors, cfg, seit) {
   const vg = [...B("vorgang")].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   if (vg.length) {
     L.push("| Datum | Typ | Vorgang | Initiative | Stand |", "|---|---|---|---|---|");
-    for (const v of vg) L.push(`| ${v.date || ""} | ${md(v.extra.vorgangstyp)} | ${link(v.title, v.url)}${neu(v)} | ${md(v.actor)} | ${md(v.status)} |`);
+    for (const v of vg.slice(0, 40)) L.push(`| ${v.date || ""} | ${md(v.extra.vorgangstyp)} | ${link(v.title, v.url)}${neu(v)} | ${md(v.actor)} | ${md(v.status)} |`);
     const offen = vg.filter((v) => v.extra.offen);
     if (offen.length) L.push(`\n**Offen:** ${offen.length} von ${vg.length} Vorgängen sind nicht abgeschlossen.`);
     const ff = counter(B("vorgangsposition").flatMap((p) => (p.extra.ueberweisung || []).filter((u) => u.federfuehrend).map((u) => `${u.ausschuss} (${u.kammer})`)));
@@ -642,11 +642,21 @@ function briefing(topic, items, people, errors, cfg, seit) {
     }
     const np = (o) => (papiere.get(o.title) || new Set()).size;
     orgs = orgs.sort((a, b) => (b.extra.n_regelungsvorhaben + np(b)) - (a.extra.n_regelungsvorhaben + np(a)));
+    const CAP = cfg.max_eintraege || 25;
     L.push("| Organisation | Regelungsvorhaben | Positionspapiere (Versände) | Lobby-Ausgaben (Geschäftsjahr) |", "|---|---:|---:|---|");
-    for (const o of orgs) L.push(`| ${link(o.title, o.url)}${neu(o)} | ${o.extra.n_regelungsvorhaben} | ${np(o)} (${versand.get(o.title) || 0}) | ${eur(o.extra.ausgaben_eur)} |`);
+    for (const o of orgs.slice(0, CAP)) L.push(`| ${link(o.title, o.url)}${neu(o)} | ${o.extra.n_regelungsvorhaben} | ${np(o)} (${versand.get(o.title) || 0}) | ${eur(o.extra.ausgaben_eur)} |`);
+    if (orgs.length > CAP) L.push(`\n*… und ${orgs.length - CAP} weitere Organisationen mit Kernbezug (über pa_lobbyregister_search abrufbar).*`);
     L.push("\n### Regelungsvorhaben im Wortlaut der Verbände\n");
-    for (const r of B("regelungsvorhaben").filter(kern).sort((a, b) => (a.actor || "").localeCompare(b.actor || ""))) {
-      L.push(`- **${md(r.actor)}**: ${link(r.title, r.url)}${neu(r)}${r.extra.bezug ? ` — Bezug: ${md(r.extra.bezug)}` : ""}`);
+    const rvs = B("regelungsvorhaben").filter(kern);
+    const bezugKurz = (b) => {
+      const x = (b || "").split(" / ").filter((t) => t && t !== "SGB V" && t !== "SGB XI").join(" / ");
+      return x.length > 90 ? x.slice(0, x.slice(0, 89).lastIndexOf(" ")) + " …" : x;
+    };
+    for (const o of orgs.slice(0, CAP)) {
+      const mine = rvs.filter((r) => r.actor === o.title);
+      if (!mine.length) continue;
+      const shown = mine.slice(0, 3).map((r) => `${link(r.title, r.url)}${neu(r)}${bezugKurz(r.extra.bezug) ? ` (Bezug: ${md(bezugKurz(r.extra.bezug))})` : ""}`);
+      L.push(`- **${md(o.title)}**: ${shown.join("; ")}${mine.length > 3 ? ` (+${mine.length - 3} weitere)` : ""}`);
     }
     if (st.length) {
       const grp = new Map();
@@ -661,12 +671,13 @@ function briefing(topic, items, people, errors, cfg, seit) {
         .sort((a, b) => (b.items[0].date || "").localeCompare(a.items[0].date || ""));
       L.push(`\n### Positionspapiere (neueste zuerst; ${rows.length} Papiere, ${st.length} Versände)\n`);
       L.push("| Zuletzt versandt | Organisation | Papier | Versände | Adressaten |", "|---|---|---|---:|---|");
-      for (const g of rows.slice(0, cfg.max_stellungnahmen || 40)) {
+      for (const g of rows.slice(0, cfg.max_eintraege || 25)) {
         const last = g.items[0];
         const first = g.items[g.items.length - 1];
         const spanne = g.items.length > 1 && first.date !== last.date ? ` (${first.date} – ${last.date})` : "";
         L.push(`| ${last.date || ""} | ${md(last.actor)} | ${link(last.title || "PDF", last.url)}${g.items.some(isNew) ? " 🆕" : ""} | ${g.items.length}${spanne} | ${md(g.adr.slice(0, 5).join(", ")) || "–"} |`);
       }
+      if (rows.length > (cfg.max_eintraege || 25)) L.push(`\n*… und ${rows.length - (cfg.max_eintraege || 25)} ältere Positionspapiere.*`);
       const adr = counter(st.flatMap((s) => s.extra.adressaten || []));
       if (adr.length) L.push(`\n**Häufigste Adressaten:** ${adr.slice(0, 8).map(([a, n]) => `${a} (${n})`).join(", ")}`);
     }
@@ -737,6 +748,7 @@ const TOOLS = [
         ausschuss_terms: { ...STR_LIST, description: "Ausschussfilter. Leer lassen: wird aus der federführenden DIP-Überweisung abgeleitet" },
         seit: { type: "string", description: "Markiert Einträge ab diesem Datum (JJJJ-MM-TT) als neu" },
         quellen: { type: "array", items: { type: "string", enum: ["dip", "lobbyregister", "abgeordnetenwatch"] } },
+        max_eintraege: { type: "integer", description: "Höchstzahl Organisationen und Positionspapiere im Briefing (Standard 25, max. 60)" },
       },
       required: ["topic", "terms"],
     },
@@ -783,7 +795,7 @@ async function toolMonitor(a, env, ctx) {
     dip: { titel_terms: a.dip_titel_terms?.length ? a.dip_titel_terms : terms, wahlperiode: a.wahlperiode?.length ? a.wahlperiode : [21] },
     lobby: { queries: a.lobby_queries?.length ? a.lobby_queries : terms.slice(0, 3) },
     aw: { ausschuss_terms: a.ausschuss_terms || [] },
-    max_stellungnahmen: 40,
+    max_eintraege: Math.min(Math.max(Number(a.max_eintraege) || 25, 5), 60),
   };
   const quellen = a.quellen?.length ? a.quellen : ["dip", "lobbyregister", "abgeordnetenwatch"];
   const errors = [];
