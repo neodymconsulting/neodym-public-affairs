@@ -85,7 +85,11 @@ def run(cfg: dict, out_root: Path | None = None, sources: list[str] | None = Non
                 errors += [f"abgeordnetenwatch (teilweise): {w}" for w in abgeordnetenwatch.WARNINGS]
         except Exception as ex:  # eine Quelle darf ausfallen, der Rest läuft weiter
             log.warning("%s fehlgeschlagen: %s", name, ex)
-            errors.append(f"{name}: {type(ex).__name__}: {str(ex)[:200]}")
+            if isinstance(ex, PermissionError) and name in ("dip", "lobbyregister"):
+                from . import keys
+                errors.append(f"{name}: {keys.expired_hint(name)}")
+            else:
+                errors.append(f"{name}: {type(ex).__name__}: {str(ex)[:200]}")
 
     uniq: dict[str, PAItem] = {}
     for it in items:

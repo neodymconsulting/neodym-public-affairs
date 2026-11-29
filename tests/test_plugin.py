@@ -73,7 +73,7 @@ def test_mcp_stdio():
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "pa_configure_keys", "arguments": {}}},
-        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "pa_dip_search", "arguments": {"term": "Primärversorgung"}}},
+        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "pa_configure_keys", "arguments": {}}},
         {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "pa_configure_keys", "arguments": {"dip_api_key": "abc"}}},
         {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "nope", "arguments": {}}},
     ]
@@ -83,8 +83,8 @@ def test_mcp_stdio():
     assert set(res) == {1, 2, 3, 4, 5, 6}, p.stdout + p.stderr  # keine Antwort auf Notification
     assert res[1]["result"]["protocolVersion"] == "2025-06-18"
     assert len(res[2]["result"]["tools"]) == 7
-    assert "fehlt" in res[3]["result"]["content"][0]["text"]
-    assert res[4]["result"]["isError"] and "DIP-Key" in res[4]["result"]["content"][0]["text"]
+    assert "eingebauter öffentlicher Key" in res[3]["result"]["content"][0]["text"]
+    assert not res[4]["result"]["isError"]
     assert "Gespeichert: dip" in res[5]["result"]["content"][0]["text"]
     assert oct(Path(cfgdir, "keys.json").stat().st_mode)[-3:] == "600"
     assert res[6]["error"]["code"] == -32602

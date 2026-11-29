@@ -43,11 +43,15 @@ Jede Aussage im Briefing ist mit der Drucksache, dem Vorgang oder dem Registerei
 
 ## API-Keys
 
-Im Plugin stehen keine Keys.
+Das Plugin funktioniert ohne Einrichtung. Es enthält die öffentlichen Schlüssel, die der Deutsche Bundestag für DIP und Lobbyregister ohne Registrierung für alle bereitstellt (Stand November 2026).
 
-- **DIP:** Der Bundestag veröffentlicht einen öffentlichen, befristeten Key auf der [API-Hilfeseite](https://dip.bundestag.de/über-dip/hilfe/api). Einen persönlichen, dauerhaften Key gibt es formlos per Mail an parlamentsdokumentation@bundestag.de. Gib den Key Claude im Chat; er wird lokal gespeichert. Alternativ die Umgebungsvariable `DIP_API_KEY` setzen.
-- **Lobbyregister:** Ohne eigenen Key liest das Plugin den aktuell veröffentlichten öffentlichen Key von der [Open-Data-Seite](https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716). Einen persönlichen Key gibt es per Mail an lobbyregister@bundestag.de; setzen über den Chat oder `LOBBYREGISTER_API_KEY`.
-- **abgeordnetenwatch.de:** kein Key nötig.
+Diese öffentlichen Schlüssel sind befristet und werden vom Bundestag getauscht. Deshalb gilt diese Reihenfolge:
+
+1. persönlicher Key aus der Umgebungsvariable `DIP_API_KEY` bzw. `LOBBYREGISTER_API_KEY` oder per Chat hinterlegt
+2. nur Lobbyregister: der aktuell veröffentlichte Key von der [Open-Data-Seite](https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716)
+3. der eingebaute öffentliche Key
+
+Lehnt eine Quelle den Key ab, sagt Claude, wo es den aktuellen gibt. Für Dauerbetrieb lohnt ein persönlicher, unbefristeter Key: DIP formlos per Mail an parlamentsdokumentation@bundestag.de, Lobbyregister an lobbyregister@bundestag.de. abgeordnetenwatch.de braucht keinen Key.
 
 ## Welche Daten wohin gehen
 
@@ -63,7 +67,7 @@ Das Plugin sendet nur Suchbegriffe und Abfrageparameter, keine Gesprächsinhalte
 Lokal schreibt das Plugin:
 
 - `~/NEODYM-Public-Affairs/<thema>/`: `briefing.md`, `items.csv`, `edges.csv`, `nodes.csv`, `public_affairs.sqlite` (Verlauf), `topic.json`, außerdem einen Antwort-Cache in `~/NEODYM-Public-Affairs/.cache/`
-- `~/.config/neodym-public-affairs/keys.json`: nur, wenn du Keys hinterlegst (Dateirechte 600)
+- `~/.config/neodym-public-affairs/keys.json`: nur, wenn du eigene Keys hinterlegst (Dateirechte 600)
 
 Ordner ändern mit `PA_DATA_DIR` und `PA_CONFIG_DIR`. Es gibt keine Telemetrie und keine weiteren Server.
 

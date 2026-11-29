@@ -272,6 +272,9 @@ def handle(msg: dict) -> dict | None:
                 text, is_err = HANDLERS[name](args), False
             except keys.MissingKey as e:
                 text, is_err = str(e), True
+            except PermissionError as e:
+                src = "lobbyregister" if "lobbyregister" in str(e) else "dip"
+                text, is_err = keys.expired_hint(src), True
             except Exception as e:  # noqa: BLE001 – Fehler als Tool-Ergebnis, damit Claude reagieren kann
                 log.error("Tool %s: %s", name, traceback.format_exc())
                 text, is_err = f"{type(e).__name__}: {e}", True

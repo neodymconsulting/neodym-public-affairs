@@ -20,7 +20,7 @@ Arbeite mit den Tools des MCP-Servers `neodym-public-affairs`. Antworte in der S
 
 3. **Monitoring starten.** Rufe `pa_monitor_topic` mit Thema und Listen auf; `ausschuss_terms` nur setzen, wenn kein Bundestagsvorgang existiert (Auswahl über `pa_list_committees`). Für den geführten Ablauf mit Bestätigung der Begriffe gibt es `/monitor`, für alle Themen auf einmal `/themen`. Für eine schnelle Einzelfrage reichen `pa_dip_search`, `pa_lobbyregister_search` oder `pa_committee_members`.
 
-4. **Bei Key-Fehlern.** Meldet ein Tool, dass ein DIP-Key fehlt: Erkläre, dass der Bundestag einen öffentlichen Key auf https://dip.bundestag.de/über-dip/hilfe/api veröffentlicht und auf Mail an parlamentsdokumentation@bundestag.de einen persönlichen vergibt. Rufe `pa_configure_keys` erst auf, wenn die Person den Key in den Chat gibt. Lauf danach erneut.
+4. **Bei Key-Fehlern.** Das Plugin bringt die öffentlichen Keys des Bundestags mit. Meldet ein Tool, dass ein Key abgelehnt wurde, ist der öffentliche Key abgelaufen. Gib den Hinweis aus der Meldung weiter: aktueller öffentlicher Key auf der genannten Seite oder ein persönlicher Key per Mail. Rufe `pa_configure_keys` erst auf, wenn die Person den Key in den Chat gibt, und starte dann erneut.
 
 5. **Auswerten, nicht abschreiben.** Das Tool liefert ein Roh-Briefing. Schreibe daraus eine Analyse nach `references/briefing-aufbau.md`. Trenne strikt zwischen dem, was in den Quellen steht, und deiner Einordnung. Kennzeichne Einordnungen als solche.
 
