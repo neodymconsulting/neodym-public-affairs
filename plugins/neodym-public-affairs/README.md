@@ -53,6 +53,8 @@ Das Plugin bringt zwei Skills mit, die Claude anleiten, und verbindet sich mit d
 
 **Welche Daten erhoben werden:** Der Server erhält nur die Werkzeug-Aufrufe, die Claude sendet: Themenname, Suchbegriffe, Datumsangaben und Ausschussnamen. Er erhält keine Gesprächsinhalte, keine Dateien und keine Angaben zu deinem Claude-Konto. Wie jeder Webserver sieht er technisch die IP-Adresse der Anfrage; diese kommt von Anthropics Infrastruktur, nicht von deinem Gerät.
 
+**Öffentliche Daten über Dritte:** Die Quellen enthalten bereits veröffentlichte Personendaten: Namen und Funktionen von Abgeordneten und Regierungsmitgliedern sowie Namen von im Lobbyregister eingetragenen Interessenvertretern. Der Server gibt sie mit Link auf die Originalquelle wieder und legt keine eigenen Profile an.
+
 **Wofür und wie lange:** Die Suchbegriffe werden ausschließlich verwendet, um die Quellen abzufragen. Der Server speichert keine Anfragen und keine Nutzerprofile. Die Antworten der öffentlichen Quellen werden bis zu 24 Stunden im Cloudflare-Cache vorgehalten, damit gleiche Abfragen die Quellen nicht erneut belasten; sie enthalten keine Daten über dich. Es gibt kein Tracking und keine Werbung.
 
 **Weitergabe an Dritte:** Die Suchbegriffe gehen an die drei Datenquellen: Deutscher Bundestag (search.dip.bundestag.de, api.lobbyregister.bundestag.de, www.lobbyregister.bundestag.de) und abgeordnetenwatch.de (Parlamentwatch e.V.). Betrieben wird der Server bei Cloudflare, Inc. als Auftragsverarbeiter. Sonst gibt niemand die Daten weiter.
