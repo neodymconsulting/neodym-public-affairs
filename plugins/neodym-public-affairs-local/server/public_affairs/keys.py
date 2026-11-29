@@ -5,12 +5,10 @@ Reihenfolge je Quelle:
 2. lokale Datei ~/.config/neodym-public-affairs/keys.json (wird über das Tool pa_configure_keys geschrieben)
 3. nur Lobbyregister: den aktuell veröffentlichten öffentlichen Key von der offiziellen
    Open-Data-Seite des Bundestags lesen (lobbyregister.bundestag.de › Open Data/API)
-4. eingebauter öffentlicher Key (PUBLIC_KEYS)
 
-Die eingebauten Keys sind die öffentlichen, befristeten Schlüssel, die der Deutsche Bundestag
-ohne Registrierung für alle bereitstellt (DIP: dip.bundestag.de › Hilfe › API; Lobbyregister:
-Open-Data-Seite). Sie werden vom Bundestag regelmäßig getauscht. Für Dauerbetrieb einen persönlichen
-Key anfordern: parlamentsdokumentation@bundestag.de bzw. lobbyregister@bundestag.de.
+Im Plugin stehen keine Keys. Öffentliche, befristete Keys stellt der Bundestag ohne Registrierung bereit
+(DIP: dip.bundestag.de › Hilfe › API; Lobbyregister: Open-Data-Seite). Persönliche, unbefristete Keys:
+parlamentsdokumentation@bundestag.de bzw. lobbyregister@bundestag.de.
 """
 from __future__ import annotations
 
@@ -31,11 +29,6 @@ DIP_KEY_HELP = "https://dip.bundestag.de/über-dip/hilfe/api"
 
 ENV = {"dip": "DIP_API_KEY", "lobbyregister": "LOBBYREGISTER_API_KEY"}
 
-# Öffentliche Schlüssel des Bundestags, Stand 29.11.2026 (befristet, werden getauscht)
-PUBLIC_KEYS = {
-    "dip": "R2BZaee.DjdCyihKZMf8AOjtScubP2EVydegzjmBIQ",
-    "lobbyregister": "5bHB2zrUuHR6YdPoZygQhWfg2CBrjUOi",
-}
 
 
 class MissingKey(RuntimeError):
@@ -83,9 +76,9 @@ def get(source: str) -> str:
         val = _lobby_public_key()
         if val:
             return val
-    if PUBLIC_KEYS.get(source):
-        return PUBLIC_KEYS[source]
-    raise MissingKey(f"Kein {source}-Key verfügbar. Persönlichen oder aktuellen öffentlichen Key mit pa_configure_keys eintragen.")
+    page = DIP_KEY_HELP if source == "dip" else LOBBY_OPEN_DATA
+    raise MissingKey(f"Kein {source}-Key hinterlegt. Den öffentlichen Key von {page} (oder einen persönlichen) "
+                     "in den Chat geben, dann mit pa_configure_keys speichern.")
 
 
 def expired_hint(source: str) -> str:
@@ -98,6 +91,5 @@ def expired_hint(source: str) -> str:
 def status() -> dict:
     f = _file()
     return {src: ("Umgebungsvariable" if os.getenv(env) else "gespeichert" if f.get(src) else
-                  "automatisch (offizielle Open-Data-Seite), sonst eingebauter öffentlicher Key" if src == "lobbyregister"
-                  else "eingebauter öffentlicher Key")
+                  "automatisch (offizielle Open-Data-Seite)" if src == "lobbyregister" else "fehlt")
             for src, env in ENV.items()}

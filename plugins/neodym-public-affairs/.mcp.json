@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "neodym-public-affairs": {
+      "type": "http",
+      "url": "https://pa.neodymconsulting.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  // Optional: nur für Deploy per Wrangler. Für das Dashboard wird diese Datei nicht gebraucht.
+  "name": "neodym-public-affairs",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "pa.neodymconsulting.com", "custom_domain": true }],
+  "limits": { "cpu_ms": 60000 }
+  // Secrets: npx wrangler secret put DIP_API_KEY  /  npx wrangler secret put LOBBYREGISTER_API_KEY
+}

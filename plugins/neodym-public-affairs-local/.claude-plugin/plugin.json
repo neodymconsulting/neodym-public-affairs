@@ -1,8 +1,8 @@
 {
-  "name": "neodym-public-affairs",
-  "displayName": "NEODYM Public Affairs",
-  "version": "0.3.2",
-  "description": "Public-Affairs-Monitoring für die deutsche Bundespolitik: parlamentarische Vorgänge (DIP), Lobbyregister des Bundestags und Ausschussbesetzung (abgeordnetenwatch.de) zu einem Thema, als Briefing mit Akteursnetzwerk und Delta seit dem letzten Lauf.",
+  "name": "neodym-public-affairs-local",
+  "displayName": "NEODYM Public Affairs (lokal)",
+  "version": "0.4.0",
+  "description": "Lokale Fassung für Claude Code: Public-Affairs-Monitoring für Bundestag (DIP), Lobbyregister und abgeordnetenwatch.de mit Verlauf und Delta pro Thema, Tabellen und Gephi-Netzwerk auf dem eigenen Rechner.",
   "author": {
     "name": "NEODYM – Matthias Wagner",
     "url": "https://neodymconsulting.com"

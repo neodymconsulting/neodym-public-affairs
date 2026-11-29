@@ -83,7 +83,7 @@ def test_mcp_stdio():
     assert set(res) == {1, 2, 3, 4, 5, 6}, p.stdout + p.stderr  # keine Antwort auf Notification
     assert res[1]["result"]["protocolVersion"] == "2025-06-18"
     assert len(res[2]["result"]["tools"]) == 7
-    assert "eingebauter öffentlicher Key" in res[3]["result"]["content"][0]["text"]
+    assert "fehlt" in res[3]["result"]["content"][0]["text"]
     assert not res[4]["result"]["isError"]
     assert "Gespeichert: dip" in res[5]["result"]["content"][0]["text"]
     assert oct(Path(cfgdir, "keys.json").stat().st_mode)[-3:] == "600"

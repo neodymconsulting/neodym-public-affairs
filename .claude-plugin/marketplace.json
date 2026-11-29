@@ -1,15 +1,17 @@
 {
   "name": "neodym",
   "description": "Plugins von NEODYM für Public Affairs und Medienanalyse",
-  "owner": {
-    "name": "NEODYM – Matthias Wagner",
-    "url": "https://neodymconsulting.com"
-  },
+  "owner": { "name": "NEODYM – Matthias Wagner", "url": "https://neodymconsulting.com" },
   "plugins": [
     {
       "name": "neodym-public-affairs",
-      "source": "./",
-      "description": "Public-Affairs-Monitoring: Bundestag (DIP), Lobbyregister, abgeordnetenwatch.de"
+      "source": "./plugins/neodym-public-affairs",
+      "description": "Public-Affairs-Monitoring für Bundestag (DIP), Lobbyregister und abgeordnetenwatch.de – läuft überall, über den NEODYM-Server"
+    },
+    {
+      "name": "neodym-public-affairs-local",
+      "source": "./plugins/neodym-public-affairs-local",
+      "description": "Lokale Fassung für Claude Code mit Verlauf, Delta pro Thema, CSV- und Gephi-Export"
     }
   ]
 }
