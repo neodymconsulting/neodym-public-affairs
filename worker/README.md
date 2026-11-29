@@ -24,7 +24,7 @@ Voraussetzung: **Workers Paid** (5 $/Monat). Der kostenlose Tarif erlaubt 10 ms 
 ## Prüfen
 
 ```
-https://pa.neodymconsulting.com/health   →  {"ok":true,"version":"1.0.1"}
+https://pa.neodymconsulting.com/health   →  {"ok":true,"version":"1.0.2"}
 ```
 
 Dann in claude.ai unter Customize › Connectors einen eigenen Connector mit `https://pa.neodymconsulting.com/mcp` hinzufügen und jedes Tool einmal aufrufen. Das verlangt die Einreichung im Verzeichnis.

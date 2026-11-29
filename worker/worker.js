@@ -11,7 +11,7 @@
  * im Cloudflare-Cache. Lizenz: MIT. © Matthias Wagner (NEODYM), https://neodymconsulting.com
  */
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const SERVER_NAME = "neodym-public-affairs";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const UA = `neodym-public-affairs/${VERSION} (+https://neodymconsulting.com)`;
@@ -540,8 +540,10 @@ function linkPeople(items) {
       const z = norm(p.zusatz);
       if (z.includes("MdB")) p.fraktion = z.split(",").pop().trim() || null;
       else {
-        const land = LAENDER.find((l) => z.includes(l));
-        p.fraktion = land && z.length <= land.length + 3 ? `Landesregierung ${land} (Bundesrat)` : z;
+        // nur Buchstaben vergleichen: DIP-Texte enthalten teils unsichtbare oder abweichende Bindestriche
+        const letters = (t) => t.toLowerCase().replace(/[^a-zäöüß]/g, "");
+        const land = LAENDER.find((l) => letters(z).includes(letters(l)));
+        p.fraktion = land && letters(z).length <= letters(land).length + 3 ? `Landesregierung ${land} (Bundesrat)` : z;
       }
     }
     if (p.fraktion) p.fraktion = norm(p.fraktion);

@@ -1,6 +1,7 @@
 """Verknüpft die Quellen: DIP-Redner/Antragsteller <-> Ausschussmitglieder (abgeordnetenwatch)."""
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections import defaultdict
 
@@ -52,8 +53,9 @@ def link_people(items: list[PAItem]) -> dict[str, dict]:
             if "MdB" in z:
                 p["fraktion"] = z.split(",")[-1].strip() or None
             else:
-                land = next((l for l in LAENDER if l in z), None)
-                p["fraktion"] = (f"Landesregierung {land} (Bundesrat)" if land and len(z) <= len(land) + 3 else z) or None
+                letters = lambda t: re.sub(r"[^a-zäöüß]", "", t.lower())  # unsichtbare Zeichen im DIP ignorieren
+                land = next((l for l in LAENDER if letters(l) in letters(z)), None)
+                p["fraktion"] = (f"Landesregierung {land} (Bundesrat)" if land and len(letters(z)) <= len(letters(land)) + 3 else z) or None
         if p["fraktion"]:
             p["fraktion"] = p["fraktion"].replace("\u00ad", "")
     return dict(people)
