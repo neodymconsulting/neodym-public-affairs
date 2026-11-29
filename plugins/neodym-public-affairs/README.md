@@ -1,14 +1,12 @@
 # NEODYM Public Affairs
 
-![NEODYM Public Affairs](.claude-plugin/icon.png)
-
-Public-Affairs-Monitoring für die deutsche Bundespolitik, direkt in Claude. Du nennst ein Thema, Claude stellt ein belegtes Briefing aus drei offenen Quellen zusammen:
+Public-Affairs-Monitoring für die deutsche Bundespolitik, direkt in Claude. Gemacht für Public-Affairs-Teams in Unternehmen und Verbänden, Agenturen und Government Relations. Du nennst ein Thema, Claude stellt ein belegtes Briefing aus drei offenen Quellen zusammen:
 
 - **Bundestag (DIP):** Anträge, Anfragen und Gesetzentwürfe mit Drucksachen, Plenarberatungen, Rednerinnen und Rednern sowie Ausschussüberweisungen
 - **Lobbyregister des Bundestags:** Interessenvertreter, eingetragene Regelungsvorhaben, Positionspapiere mit Versanddaten und Adressaten, angegebene Lobby-Ausgaben
 - **abgeordnetenwatch.de:** Besetzung des zuständigen Ausschusses mit Fraktion und Funktion, namentliche Abstimmungen
 
-Funktioniert in claude.ai, in der Desktop-App, auf dem Handy und in Claude Code. Keine Einrichtung, keine API-Keys, keine Anmeldung.
+Funktioniert in claude.ai, in der Desktop-App, auf dem Handy und in Claude Code. Keine API-Keys, kein Konto: In den Claude-Apps nach der Installation einmal den Connector verbinden, in Claude Code läuft es sofort.
 
 ## Installation
 
@@ -21,7 +19,7 @@ Aus dem Claude-Verzeichnis, oder über den NEODYM-Marketplace: in claude.ai unte
 ## Nutzung
 
 - **`/monitor <Thema>`** ruft ein Thema ab. Claude schlägt passende Suchbegriffe vor, du bestätigst oder korrigierst, dann kommt das Briefing. Den zuständigen Bundestagsausschuss übernimmt das Plugin aus der federführenden Überweisung im DIP.
-- **„Was ist neu bei <Thema> seit <Datum>?“** markiert alles ab diesem Datum als neu und stellt es an den Anfang.
+- **„Was ist neu bei [Thema] seit [Datum]?“** markiert alles ab diesem Datum als neu und stellt es an den Anfang.
 
 Oder ganz normal fragen:
 
