@@ -1,8 +1,8 @@
 {
   "name": "neodym-public-affairs",
   "displayName": "NEODYM Public Affairs",
-  "version": "1.0.0",
-  "description": "Public-Affairs-Monitoring für die deutsche Bundespolitik: parlamentarische Vorgänge (DIP), Lobbyregister des Bundestags und Ausschussbesetzung (abgeordnetenwatch.de) zu jedem Thema, als belegtes Briefing mit Akteuren, Positionspapieren und Adressaten.",
+  "version": "1.0.1",
+  "description": "Lagebild für Public-Affairs-Profis: Bundestag (DIP), Lobbyregister und Ausschussbesetzung (abgeordnetenwatch.de) zu jedem Thema als belegtes Briefing, mit Monitoring neuer Vorgänge.",
   "author": {
     "name": "NEODYM – Matthias Wagner",
     "url": "https://neodymconsulting.com"
@@ -20,5 +20,7 @@
     "monitoring",
     "stakeholder"
   ],
-  "privacyPolicyUrl": "https://github.com/neodymconsulting/neodym-public-affairs/blob/main/docs/datenschutz-public-affairs.md"
+  "privacyPolicyUrl": "https://github.com/neodymconsulting/neodym-public-affairs/blob/main/docs/datenschutz-public-affairs.md",
+  "documentationUrl": "https://github.com/neodymconsulting/neodym-public-affairs/blob/main/plugins/neodym-public-affairs/README.md",
+  "supportUrl": "https://github.com/neodymconsulting/neodym-public-affairs/issues"
 }
