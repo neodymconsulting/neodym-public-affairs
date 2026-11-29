@@ -1,7 +1,7 @@
 {
   "name": "neodym-public-affairs",
   "displayName": "NEODYM Public Affairs",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Public-Affairs-Monitoring für die deutsche Bundespolitik: parlamentarische Vorgänge (DIP), Lobbyregister des Bundestags und Ausschussbesetzung (abgeordnetenwatch.de) zu einem Thema, als Briefing mit Akteursnetzwerk und Delta seit dem letzten Lauf.",
   "author": {
     "name": "NEODYM – Matthias Wagner",

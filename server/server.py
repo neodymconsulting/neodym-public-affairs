@@ -284,6 +284,12 @@ def handle(msg: dict) -> dict | None:
 
 
 def main() -> None:
+    # MCP spricht UTF-8. Windows nutzt für stdin/stdout sonst die Systemcodepage (cp1252) und verstümmelt Umlaute.
+    for stream in (sys.stdin, sys.stdout):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     for line in sys.stdin:
         line = line.strip()
         if not line:
