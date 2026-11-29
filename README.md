@@ -12,11 +12,11 @@ Wiederholte Läufe zeigen, was seit dem letzten Mal neu ist. Jedes Ergebnis lieg
 
 ## Installation
 
-- **claude.ai / Cowork:** Customize › Plugins › Hinzufügen › Marketplace hinzufügen, Repository `GITHUB-NUTZER/neodym-public-affairs` eintragen, dann das Plugin installieren.
+- **claude.ai / Cowork:** Customize › Plugins › Hinzufügen › Marketplace hinzufügen, Repository `neodymconsulting/neodym-public-affairs` eintragen, dann das Plugin installieren.
 - **Claude Code:**
 
 ```
-/plugin install neodym-public-affairs --marketplace GITHUB-NUTZER/neodym-public-affairs
+/plugin install neodym-public-affairs --marketplace neodymconsulting/neodym-public-affairs
 ```
 
 ## Nutzung
