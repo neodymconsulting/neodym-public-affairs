@@ -1,6 +1,6 @@
 ---
 name: public-affairs-briefing
-description: Erstellt Public-Affairs-Briefings und Stakeholder-Mappings zu Themen der deutschen Bundespolitik aus Bundestag (DIP), Lobbyregister und abgeordnetenwatch.de. Verwenden, wenn jemand ein politisches Thema, Gesetzesvorhaben oder eine Reform monitoren will, fragt, wer im Bundestag oder in Verbänden zu einem Thema aktiv ist, welche Stellungnahmen es gibt, wie ein Ausschuss besetzt ist, oder ein Lagebild, Issue-Monitoring oder eine Stakeholder-Map braucht, etwa „Was tut sich beim Primärversorgungssystem?“ oder „Wer lobbyiert zur Krankenhausreform?“.
+description: Erstellt Public-Affairs-Briefings und Stakeholder-Mappings zu Themen der deutschen Bundespolitik aus Bundestag (DIP), Lobbyregister und abgeordnetenwatch. Verwenden, wenn jemand ein politisches Thema, Gesetzesvorhaben oder eine Reform monitoren will, fragt, wer im Bundestag oder in Verbänden zu einem Thema aktiv ist, welche Stellungnahmen es gibt, wie ein Ausschuss besetzt ist, oder ein Lagebild, Issue-Monitoring oder eine Stakeholder-Map braucht, etwa „Was tut sich beim Primärversorgungssystem?“ oder „Wer lobbyiert zur Krankenhausreform?“.
 ---
 
 # Public-Affairs-Briefing
@@ -20,7 +20,7 @@ Arbeite mit den Tools des Connectors `neodym-public-affairs`. Antworte in der Sp
 
 3. **Abrufen.** Rufe `pa_monitor_topic` mit Thema und Listen auf. Setze `seit` (JJJJ-MM-TT), wenn die Person wissen will, was neu ist; dann markiert das Tool neuere Einträge mit 🆕. `ausschuss_terms` nur setzen, wenn kein Bundestagsvorgang existiert (Auswahl über `pa_list_committees`). Für Einzelfragen reichen `pa_dip_search`, `pa_lobbyregister_search` oder `pa_committee_members`.
 
-4. **Fehlerzeilen ernst nehmen.** Meldet das Briefing, dass eine Quelle fehlt oder ein Key abgelehnt wurde, sag das offen und nenne, was dadurch im Bild fehlt. Ein abgelehnter Key liegt am Server: verweise auf kontakt@neodymconsulting.com.
+4. **Fehlerzeilen ernst nehmen.** Meldet das Briefing, dass eine Quelle fehlt oder ein Key abgelehnt wurde, sag das offen und nenne, was dadurch im Bild fehlt. Ein abgelehnter Key liegt am Server: verweise auf den Kontakt, den die Fehlerzeile nennt.
 
 5. **Auswerten, nicht abschreiben.** Das Tool liefert ein Roh-Briefing. Schreibe daraus eine Analyse nach `references/briefing-aufbau.md`. Trenne strikt zwischen dem, was in den Quellen steht, und deiner Einordnung. Kennzeichne Einordnungen als solche.
 
