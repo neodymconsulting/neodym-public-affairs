@@ -11,7 +11,7 @@
  * im Cloudflare-Cache. Lizenz: MIT. © Matthias Wagner (NEODYM), https://neodymconsulting.com
  */
 
-const VERSION = "1.0.2";
+const VERSION = "1.0.3";
 const SERVER_NAME = "neodym-public-affairs";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const UA = `neodym-public-affairs/${VERSION} (+https://neodymconsulting.com)`;
@@ -252,6 +252,19 @@ async function mapLimit(arr, limit, fn) {
 const RV_URL = (nr) => `https://www.lobbyregister.bundestag.de/inhalte-der-interessenvertretung/regelungsvorhabensuche/${nr}`;
 const ORG_URL = (nr) => `https://www.lobbyregister.bundestag.de/suche/${nr}`;
 
+// Eintragsstand laut API: Version und gültig ab (registerEntryDetails), sonst letzte Änderung des Kontos
+function eintragsstand(e) {
+  const d = e.registerEntryDetails || {};
+  const ab = d.validFromDate || (e.accountDetails || {}).lastUpdateDate || null;
+  return { version: d.version ?? null, gueltig_ab: ab ? String(ab).slice(0, 10) : null };
+}
+const deDate = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
+const standText = (nr, st) => [nr, st && st.version != null ? `Version ${st.version}` : "", st && st.gueltig_ab ? `Stand ${deDate(st.gueltig_ab)}` : ""].filter(Boolean).join(", ");
+// Vom Lobbyregister erbetene Quellenangabe und Hinweis (Mail des Referats ZR 4, Dezember 2026)
+const heuteDE = () => new Date().toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
+const QUELLE_LOBBY = () => `Quelle: Lobbyregister für die Interessenvertretung gegenüber dem Deutschen Bundestag und der Bundesregierung, Deutscher Bundestag, https://www.lobbyregister.bundestag.de, abgerufen am ${heuteDE()}.`;
+const HINWEIS_LOBBY = "Die Angaben im Lobbyregister tragen die Interessenvertreterinnen und Interessenvertreter selbst ein. Nach § 4 Absatz 3 Satz 2 LobbyRG sind sie allein für ihre Einträge verantwortlich.";
+
 function orgName(e) {
   const li = e.lobbyistIdentity || {};
   if (li.name) return asText(li.name);
@@ -364,6 +377,7 @@ async function parseEntry(e, terms, topic) {
         ausgaben_eur: { von: eur.from ?? null, bis: eur.to ?? null },
         n_regelungsvorhaben: items.filter((i) => i.item_type === "regelungsvorhaben" && i.extra.relevanz === "kern").length,
         n_stellungnahmen: items.filter((i) => i.item_type === "stellungnahme" && i.extra.relevanz === "kern").length,
+        eintragsstand: eintragsstand(e),
       },
     }));
   }
@@ -646,7 +660,7 @@ function briefing(topic, items, people, errors, cfg, seit) {
     orgs = orgs.sort((a, b) => (b.extra.n_regelungsvorhaben + np(b)) - (a.extra.n_regelungsvorhaben + np(a)));
     const CAP = cfg.max_eintraege || 25;
     L.push("| Organisation | Regelungsvorhaben | Positionspapiere (Versände) | Lobby-Ausgaben (Geschäftsjahr) |", "|---|---:|---:|---|");
-    for (const o of orgs.slice(0, CAP)) L.push(`| ${link(o.title, o.url)}${neu(o)} | ${o.extra.n_regelungsvorhaben} | ${np(o)} (${versand.get(o.title) || 0}) | ${eur(o.extra.ausgaben_eur)} |`);
+    for (const o of orgs.slice(0, CAP)) L.push(`| ${link(o.title, o.url)}${neu(o)}<br>${md(standText(o.source_id, o.extra.eintragsstand))} | ${o.extra.n_regelungsvorhaben} | ${np(o)} (${versand.get(o.title) || 0}) | ${eur(o.extra.ausgaben_eur)} |`);
     if (orgs.length > CAP) L.push(`\n*… und ${orgs.length - CAP} weitere Organisationen mit Kernbezug (über pa_lobbyregister_search abrufbar).*`);
     L.push("\n### Regelungsvorhaben im Wortlaut der Verbände\n");
     const rvs = B("regelungsvorhaben").filter(kern);
@@ -725,7 +739,8 @@ function briefing(topic, items, people, errors, cfg, seit) {
 
   L.push("## Methodik\n");
   L.push(`Suchbegriffe: ${(cfg.terms || []).join(", ")}. DIP: Titelsuche über \`f.titel\`, plus Positionen je Vorgang. Lobbyregister: Volltextsuche (\`q\`). Kernbezug = Suchbegriff im Titel des Regelungsvorhabens oder im referenzierten Gesetz/Antrag, bzw. Stellungnahme zu einem solchen Vorhaben; Randbezug = Begriff nur im Fließtext. Mehrfach versandte Papiere zählen einmal, die Versände stehen daneben. abgeordnetenwatch: aktuelle Wahlperiode, Ausschüsse nach Label.${seit ? ` 🆕 = Datum ab ${seit}.` : ""}\n`);
-  L.push("Quellen: Deutscher Bundestag, DIP (dip.bundestag.de); Deutscher Bundestag, Lobbyregister (lobbyregister.bundestag.de); abgeordnetenwatch.de (CC0). Werkzeug: NEODYM Public Affairs (neodymconsulting.com).");
+  L.push("Quellen: Deutscher Bundestag, DIP (dip.bundestag.de); abgeordnetenwatch.de (CC0). Werkzeug: NEODYM Public Affairs (neodymconsulting.com).\n");
+  L.push(QUELLE_LOBBY() + " " + HINWEIS_LOBBY + " Registernummer und Eintragsstand stehen bei jeder Organisation.");
   return L.join("\n");
 }
 
@@ -847,13 +862,13 @@ async function toolLobby(a, env, ctx) {
     if (!its.length || its[0].extra.relevanz !== "kern") continue;
     const k = its.filter((i) => (i.extra.relevanz || "kern") === "kern");
     orgs.push({
-      organisation: its[0].title, register: its[0].source_id, url: its[0].url, ausgaben_eur: its[0].extra.ausgaben_eur,
+      organisation: its[0].title, register: its[0].source_id, eintragsstand: its[0].extra.eintragsstand, url: its[0].url, ausgaben_eur: its[0].extra.ausgaben_eur,
       regelungsvorhaben: k.filter((i) => i.item_type === "regelungsvorhaben").map((i) => ({ titel: i.title, url: i.url, bezug: i.extra.bezug })),
       stellungnahmen: k.filter((i) => i.item_type === "stellungnahme").map((i) => ({ zu: i.title, datum: i.date, pdf: i.url, adressaten: i.extra.adressaten })),
     });
     if (orgs.length >= (a.limit || 25)) break;
   }
-  return JSON.stringify({ suchtreffer_gesamt: data.totalResultCount, mit_themenbezug: orgs.length, organisationen: orgs, quelle: QUELLE.lobbyregister }, null, 1);
+  return JSON.stringify({ suchtreffer_gesamt: data.totalResultCount, mit_themenbezug: orgs.length, organisationen: orgs, quelle: QUELLE_LOBBY(), hinweis: HINWEIS_LOBBY }, null, 1);
 }
 
 async function toolCommittee(a, env, ctx) {
